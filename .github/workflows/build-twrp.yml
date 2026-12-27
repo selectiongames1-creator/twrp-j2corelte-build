@@ -44,8 +44,11 @@ jobs:
             gcc-multilib g++-multilib libc6-dev-i386 lib32z1 \
             libncurses5 libncurses5-dev lib32ncurses-dev \
             x11proto-core-dev libx11-dev libgl1-mesa-dev libxml2-utils xsltproc \
-            unzip fontconfig python3 python-is-python3 rsync ca-certificates \
+            unzip fontconfig python3 python2 rsync ca-certificates \
             bc ccache
+          # Android 8.1 / TWRP 8.1 omni build tools require Python 2
+          sudo ln -sf /usr/bin/python2 /usr/bin/python
+          python --version
 
       - name: Set up JDK 8
         uses: actions/setup-java@v4
